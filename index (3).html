@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motivation for a Friend</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b0b15;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+    background: #171729;
+    padding: 30px;
+    border-radius: 25px;
+    border: 1px solid #343454;
+    text-align: center;
+    box-shadow: 0 0 30px #8a5cf633;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+h1 {
+    color: #c5aaff;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #aaaac2;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.card {
+    background: #22223b;
+    padding: 20px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+
+.message {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #f0eaff;
+    transition: 0.3s;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 14px;
+    background: #a78bfa;
+    color: #171225;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.03);
+    background: #c4b5fd;
+}
+
+.secondary {
+    background: #292944;
+    color: #eee6ff;
+    border: 1px solid #44446a;
+}
+
+footer {
+    color: #8888a5;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+.heart {
+    color: #ff8cb8;
+}
+
+.hidden {
+    display: none;
+}
+
+#specialMessage {
+    margin-top: 20px;
+    color: #d6c6ff;
+    line-height: 1.7;
+    animation: appear 1s;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="icon">✨</div>
+
+    <h1>Hey, Friend!</h1>
+
+    <p class="subtitle">
+        I made this little website just to remind you
+        that you're doing better than you think.
+    </p>
+
+    <div class="card">
+        <p class="message" id="quote">
+            You don't have to be perfect.
+            Just keep trying, learning,
+            and believing in yourself.
+        </p>
+    </div>
+
+    <button onclick="newQuote()">
+        Give Me Motivation ✨
+    </button>
+
+    <button class="secondary" onclick="openMessage()">
+        Open a Special Message 💌
+    </button>
+
+    <div id="specialMessage" class="hidden">
+        <h3>Read this whenever you need it 💜</h3>
+        <p>
+            Life isn't always easy, and that's okay.
+            You don't have to figure everything out today.
+            Take your time, appreciate your progress,
+            and never forget that your efforts matter.
+            Keep moving forward, even if it's just
+            one small step at a time.
+        </p>
+        <p style="margin-top:15px;">
+            I'm rooting for you.
+        </p>
+    </div>
+
+    <button class="secondary"
+    onclick="window.open('https://vt.tiktok.com/ZSsLBbPyA/','_blank')">
+        Watch This Video 🎥
+    </button>
+
+    <footer>
+        Made with <span class="heart">♥</span>
+        and a little bit of code.
+    </footer>
+
+</div>
+
+<script>
+
+const quotes = [
+    "You don't have to be perfect. Just keep trying, learning, and believing in yourself.",
+    "Your progress may be slow, but slow progress is still progress.",
+    "Don't compare your chapter one to someone else's chapter twenty.",
+    "You deserve to give yourself the same patience you give others.",
+    "A bad day doesn't mean you have a bad life.",
+    "You can start again tomorrow. You haven't lost your chance.",
+    "Believe in the little things you do. They can lead to big changes.",
+    "You are still growing. Give yourself time.",
+    "Rest when you need to, but don't forget the dreams you carry.",
+    "You have made it through so many days. Keep going, one step at a time."
+];
+
+function newQuote() {
+    const quoteElement = document.getElementById("quote");
+
+    let randomIndex = Math.floor(Math.random() * quotes.length);
+
+    quoteElement.style.opacity = "0";
+
+    setTimeout(() => {
+        quoteElement.innerText = quotes[randomIndex];
+        quoteElement.style.opacity = "1";
+    }, 300);
+}
+
+function openMessage() {
+    const message = document.getElementById("specialMessage");
+
+    message.classList.toggle("hidden");
+}
+
+</script>
+
+</body>
+</html>
